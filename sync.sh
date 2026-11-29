@@ -9,7 +9,7 @@ configs=(
   quickshell caelestia/shell.json caelestia/cli.json
   matugen wallust rofi gtk-3.0 gtk-4.0 kdeglobals
   ghostty/config ghostty/colors.conf ghostty/hyprlain.conf ghostty/wallust-fg.conf
-  fastfetch btop cava
+  fastfetch btop cava waybar/scripts/update
 )
 
 for path in "${configs[@]}"; do
