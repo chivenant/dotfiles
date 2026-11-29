@@ -1,0 +1,61 @@
+/* ============================================
+   BACKGROUNDS - Wallust
+   ============================================ */
+@define-color overlay2       {{color8}};
+@define-color overlay1       {{color8}};
+@define-color overlay0       {{color8}};
+@define-color surface2       {{color8}};
+@define-color surface1       {{color8}};
+@define-color surface0       {{color0}};
+@define-color base           {{color0}};
+@define-color mantle         {{background}};
+@define-color crust          {{background}};
+
+/* ============================================
+   ACCENT COLORS - Wallust
+   ============================================ */
+@define-color rosewater      {{color15}};
+@define-color flamingo       {{color13}};
+@define-color pink           {{color13}};
+@define-color mauve          {{color5}};
+@define-color red            {{color1}};
+@define-color maroon         {{color9}};
+@define-color peach          {{color3}};
+@define-color yellow         {{color11}};
+@define-color green          {{color2}};
+@define-color teal           {{color6}};
+@define-color sky            {{color14}};
+@define-color sapphire       {{color12}};
+@define-color blue           {{color4}};
+@define-color lavender       {{color12}};
+@define-color text           {{foreground}};
+@define-color subtext1       {{color7}};
+@define-color subtext0       {{color7}};
+
+/* ============================================
+   SEMANTIC ALIASES - don't touch these
+   ============================================ */
+@define-color accent         @lavender;
+@define-color main-br        @subtext0;
+@define-color main-bg        @crust;
+@define-color main-fg        @text;
+@define-color hover-bg       @base;
+@define-color hover-fg       alpha(@main-fg, 0.75);
+@define-color outline        shade(@main-bg, 0.5);
+
+/* Module colors */
+@define-color workspaces     @mantle;
+@define-color temperature    @mantle;
+@define-color memory         @base;
+@define-color cpu            @surface0;
+@define-color time           @surface0;
+@define-color date           @base;
+@define-color tray           @mantle;
+@define-color volume         @mantle;
+@define-color backlight      @base;
+@define-color battery        @surface0;
+
+/* State colors */
+@define-color warning        @yellow;
+@define-color critical       @red;
+@define-color charging       @green;

@@ -1,0 +1,29 @@
+{
+  "paths": {
+    "wallpaperDir": "~/Pictures/wallpapers"
+  },
+  "services": {
+    "weatherLocation": "",
+    "weatherUnits": "Fahrenheit"
+  },
+  "bar": {
+    "persistent": true,
+    "tray": {
+      "recolour": true
+    }
+  },
+  "general": {
+    "idle": {
+      "timeouts": []
+    },
+    "apps": {
+      "explorer": [
+        "dolphin",
+        "--select"
+      ]
+    }
+  },
+  "background": {
+    "wallpaperEnabled": false
+  }
+}

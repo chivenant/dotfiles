@@ -1,0 +1,216 @@
+/* ============================================================
+ *  Waypaper GTK Theme — Wallust Template (LCH sorted)
+ *  ~/.config/wallust/templates/waypaper.css
+ *  target: ~/.config/waypaper/style.css
+ *  ============================================================ */
+
+window,
+.background {
+    background-color: {{color0}};
+    color: {{foreground}};
+}
+
+scrolledwindow,
+viewport {
+    background-color: {{color0}};
+}
+
+headerbar,
+.titlebar {
+    background-color: {{color1}};
+    color: {{foreground}};
+    border-bottom: 1px solid {{color4}};
+    box-shadow: none;
+}
+
+headerbar .title {
+    color: {{foreground}};
+    font-weight: 700;
+}
+
+button {
+    background-color: {{color2}};
+    background-image: none;
+    color: {{foreground}};
+    border: 1px solid {{color4}};
+    border-radius: 10px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+button:hover {
+    background-color: {{color3}};
+    background-image: none;
+    border-color: {{color6}};
+}
+
+button:active,
+button:checked {
+    background-color: {{color6}};
+    background-image: none;
+    color: {{background}};
+    border-color: {{color6}};
+}
+
+button.suggested-action {
+    background-color: {{color6}};
+    background-image: none;
+    color: {{background}};
+    border-color: {{color11}};
+    font-weight: 700;
+}
+
+button.suggested-action:hover {
+    background-color: {{color11}};
+    background-image: none;
+}
+
+button.destructive-action {
+    background-color: {{color8}};
+    background-image: none;
+    color: {{background}};
+    border-color: {{color8}};
+}
+
+entry,
+searchentry {
+    background-color: {{color1}};
+    background-image: none;
+    color: {{foreground}};
+    border: 1px solid {{color4}};
+    border-radius: 10px;
+    box-shadow: none;
+    caret-color: {{color6}};
+}
+
+entry:focus,
+searchentry:focus {
+    border-color: {{color6}};
+    box-shadow: none;
+}
+
+entry selection,
+searchentry selection {
+    background-color: {{color6}};
+    color: {{background}};
+}
+
+flowbox,
+flowboxchild {
+    background-color: transparent;
+}
+
+flowboxchild {
+    border-radius: 10px;
+    padding: 6px;
+    margin: 3px;
+    transition: all 150ms ease;
+}
+
+flowboxchild:hover {
+    background-color: {{color2}};
+    outline: 2px solid {{color6}};
+}
+
+flowboxchild:selected {
+    background-color: {{color3}};
+    outline: 2px solid {{color6}};
+}
+
+combobox button {
+    background-color: {{color2}};
+    background-image: none;
+    color: {{foreground}};
+    border: 1px solid {{color4}};
+    border-radius: 10px;
+}
+
+combobox button:hover {
+    background-color: {{color3}};
+    background-image: none;
+    border-color: {{color6}};
+}
+
+menu,
+.menu {
+    background-color: {{color1}};
+    border: 1px solid {{color4}};
+    border-radius: 10px;
+}
+
+menuitem {
+    color: {{foreground}};
+    border-radius: 4px;
+    padding: 3px 8px;
+}
+
+menuitem:hover,
+menuitem:selected {
+    background-color: {{color6}};
+    color: {{background}};
+}
+
+label {
+    color: {{foreground}};
+}
+
+label.dim-label {
+    color: {{color6}};
+}
+
+scrollbar trough {
+    background-color: {{color1}};
+    border-radius: 4px;
+}
+
+scrollbar slider {
+    background-color: {{color5}};
+    border-radius: 4px;
+    min-width: 5px;
+    min-height: 5px;
+}
+
+scrollbar slider:hover {
+    background-color: {{color6}};
+}
+
+separator {
+    background-color: {{color4}};
+    min-height: 1px;
+    opacity: 0.5;
+}
+
+checkbutton check,
+radiobutton radio {
+    background-color: {{color1}};
+    background-image: none;
+    border: 2px solid {{color5}};
+    border-radius: 4px;
+}
+
+checkbutton check:checked,
+radiobutton radio:checked {
+    background-color: {{color6}};
+    background-image: none;
+    border-color: {{color6}};
+    color: {{background}};
+}
+
+tooltip {
+    background-color: {{color2}};
+    color: {{foreground}};
+    border: 1px solid {{color5}};
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+button,
+entry,
+searchentry {
+    padding: 6px 12px;
+    transition: all 150ms ease;
+}
+
+flowboxchild image {
+    border-radius: 8px;
+}

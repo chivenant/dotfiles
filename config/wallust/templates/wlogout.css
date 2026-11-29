@@ -1,0 +1,47 @@
+/* ICONCOLOR:{{color15}} */
+* {
+background-image: none;
+transition: 200ms;
+}
+
+window {
+    background-color: alpha({{background}}, 0.8);
+}
+
+button {
+    background-color: alpha({{color0}}, 0.6);
+    color: {{foreground}};
+    border-radius: 12px;
+    border: 1px solid {{color8}};
+    margin: 8px;
+    transition: all 0.3s;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+button:focus, button:active, button:hover {
+    background-color: {{color1}};
+    outline-style: none;
+}
+
+#lock {
+background-image: url("~/.config/wlogout/icons/lock.png");
+}
+#logout {
+background-image: url("~/.config/wlogout/icons/logout.png");
+}
+#suspend {
+background-image: url("~/.config/wlogout/icons/suspend.png");
+}
+#hibernate {
+background-image: url("~/.config/wlogout/icons/hibernate.png");
+}
+#shutdown {
+background-image: url("~/.config/wlogout/icons/shutdown.png");
+}
+#reboot {
+background-image: url("~/.config/wlogout/icons/reboot.png");
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/hyprlain-logo.txt",
+    "color": {
+      "1": "green"
+    }
+  },
+  "display": {
+    "separator": " - ",
+    "color": {
+      "keys": "yellow"
+    },
+    "percent": {
+      "type": 1
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "󰇅 SYSTEM",
+      "outputColor": "magenta"
+    },
+    {
+      "type": "host",
+      "key": " ├󰚗 Host Entity"
+    },
+    {
+      "type": "cpu",
+      "key": " ├󰍛 Main Processor"
+    },
+    {
+      "type": "gpu",
+      "key": " ├󰈈 Visual Unit",
+      "format": "{name}"
+    },
+    {
+      "type": "os",
+      "key": " ├ Core Protocol"
+    },
+    {
+      "type": "kernel",
+      "key": " ├ Kernel Schema"
+    },
+    {
+      "type": "custom",
+      "format": "󰟀 PROCESSING",
+      "outputColor": "magenta"
+    },
+    {
+      "type": "battery",
+      "key": " ├ Power Sustain"
+    },
+    {
+      "type": "memory",
+      "key": " ├ Memory Buffer"
+    },
+    {
+      "type": "disk",
+      "key": " ├ Persistent Storage",
+      "folders": "/"
+    },
+    {
+      "type": "packages",
+      "key": " ├󰕰 Module Count",
+      "format": "{all} ({pacman} pacman, {flatpak-all} flatpak)"
+    },
+    {
+      "type": "shell",
+      "key": " ├ Command Interface"
+    },
+    {
+      "type": "uptime",
+      "key": " ├󰔚 Uptime Synch"
+    },
+    {
+      "type": "custom",
+      "format": "󰖟 WIRED",
+      "outputColor": "magenta"
+    },
+    {
+      "type": "localip",
+      "key": " ├󱫋 Local IP Node"
+    },
+    {
+      "type": "users",
+      "key": " └ Active Profiles"
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "block"
+    }
+  ]
+}

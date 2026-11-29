@@ -1,0 +1,6 @@
+config-file = hyprlain.conf
+config-file = wallust-fg.conf
+
+font-family = AdwaitaMono Nerd Font
+font-family = Adwaita Mono
+font-size = 14

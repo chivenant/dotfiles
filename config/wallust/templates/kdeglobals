@@ -1,0 +1,145 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=56,56,56
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+Enable=
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=112,111,110
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate={{color8 | rgb}}
+BackgroundNormal={{color0 | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[Colors:Complementary]
+BackgroundAlternate={{color8 | rgb}}
+BackgroundNormal={{color0 | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[Colors:Header]
+BackgroundAlternate={{background | rgb}}
+BackgroundNormal={{color0 | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[Colors:Header][Inactive]
+BackgroundAlternate={{color0 | rgb}}
+BackgroundNormal={{background | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[Colors:Selection]
+BackgroundAlternate={{color12 | rgb}}
+BackgroundNormal={{color4 | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[Colors:Tooltip]
+BackgroundAlternate={{background | rgb}}
+BackgroundNormal={{color0 | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[Colors:View]
+BackgroundAlternate={{color0 | rgb}}
+BackgroundNormal={{background | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[Colors:Window]
+BackgroundAlternate={{color0 | rgb}}
+BackgroundNormal={{background | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color4 | rgb}}
+ForegroundActive={{color4 | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color6 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color5 | rgb}}
+
+[KDE]
+contrast=4
+frameContrast=0.2
+
+[WM]
+activeBackground=39,44,49
+activeBlend=252,252,252
+activeForeground=252,252,252
+inactiveBackground=32,36,40
+inactiveBlend=161,169,177
+inactiveForeground=161,169,177

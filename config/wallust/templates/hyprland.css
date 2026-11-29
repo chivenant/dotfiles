@@ -1,0 +1,7 @@
+$primary     = rgb({{ foreground | strip }})
+$secondary   = rgb({{ color7 | strip }})
+$tertiary    = rgb({{ color15 | strip }})
+$background  = rgb({{ background | strip }})
+$surface     = rgb({{ background | strip }})
+$on_primary  = rgb({{ color0 | strip }})
+$cursor      = rgb({{ cursor | strip }})

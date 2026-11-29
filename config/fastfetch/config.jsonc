@@ -1,0 +1,49 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    {
+      "type": "packages",
+      "format": "{all} ({pacman} pacman, {flatpak-all} flatpak)"
+    },
+    "shell",
+    "display",
+    "de",
+    "wm",
+    "wmtheme",
+    "theme",
+    "icons",
+    "font",
+    "cursor",
+    "terminal",
+    "terminalfont",
+    "cpu",
+    {
+      "type": "gpu",
+      "format": "{name}"
+    },
+    "memory",
+    "swap",
+    "disk",
+    "localip",
+    "battery",
+    "poweradapter",
+    "locale",
+    "break",
+    "colors"
+  ],
+  "logo": {
+    "type": "file",
+    "position": "left",
+    "padding": { "top": 1, "left": 2, "right": 3 },
+    "source": "~/.config/fastfetch/ascii-art.txt",
+    "color": {
+      "1": "green"
+    }
+  }
+}

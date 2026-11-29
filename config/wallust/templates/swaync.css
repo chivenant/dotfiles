@@ -1,0 +1,35 @@
+:root {
+  --cc-bg: {{color0}};
+  --noti-bg: {{color0}};
+  --noti-bg-darker: {{background}};
+  --noti-bg-hover: {{color1}};
+  --noti-bg-hover-opaque: {{color1}};
+  --noti-bg-focus: {{color1}};
+  --noti-close-bg: {{color1}};
+  --noti-close-bg-hover: {{color2}};
+  --noti-border-color: {{color1}};
+  --text-color: {{color15}};
+  --text-color-disabled: {{color8}};
+  --bg-selected: {{color4}};
+  --border-radius: 12px;
+}
+
+notificationwindow, blankwindow {
+  background: transparent;
+}
+
+.notification-row,
+.notification-row .notification,
+.notification {
+  background-color: rgba({{color0.red}}, {{color0.green}}, {{color0.blue}}, 0.8);
+  border: 1px solid {{color1}};
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.control-center {
+  background-color: rgba({{color0.red}}, {{color0.green}}, {{color0.blue}}, 0.75);
+  border: 1px solid {{color1}};
+  border-radius: 12px;
+  padding: 8px;
+}
