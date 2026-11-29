@@ -3,12 +3,12 @@
 * {
     bg0:    #010101F2;
     bg1:    #010101;
-    bg2:    #8A8A8A80;
+    bg2:    #99999980;
     bg3:    #111111F2;
-    fg0:    #DDDDDD;
-    fg1:    #E0E0E0;
-    fg2:    #D2D2D2;
-    fg3:    #8A8A8A;
+    fg0:    #F2F2F2;
+    fg1:    #EEEEEE;
+    fg2:    #EEEEEE;
+    fg3:    #999999;
 }
 
 @import "template/rounded-template.rasi"

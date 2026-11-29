@@ -16,6 +16,7 @@ for path in "${configs[@]}"; do
   rsync -a --relative --exclude='*.bak' "$HOME/.config/./$path" config/
 done
 rsync -a "$HOME/.zshrc" "$HOME/.zshenv" "$HOME/.p10k.zsh" home/
+rsync -a --mkpath --relative "$HOME/.local/share/./sounds/hyprlain-beep.mp3" local/share/
 
 # Keep secrets and the username out of the repo
 sed -i -E 's#obsws://localhost:4455/[^ "]+#obsws://localhost:4455/$OBS_WS_PASSWORD#' config/hypr/hyprland.lua
