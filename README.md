@@ -28,6 +28,33 @@ zsh needs [oh-my-zsh](https://ohmyz.sh) and
 
 F8 saves a replay clip from gpu-screen-recorder; `local/bin/gsr-name-tracks` names its audio tracks.
 
+## `wired`
+
+`local/bin/wired` opens something random and [Lain](https://en.wikipedia.org/wiki/Serial_Experiments_Lain)-themed.
+Run `wired` for a random pick, or `wired <n>` for a specific one:
+
+| n | What it opens |
+|---|---------------|
+| 1 | fastfetch with the Hyprlain config |
+| 2 | btop |
+| 3 | random Lain quote in a rofi popup |
+| 4 | cmatrix in rainbow mode with a quote in the middle |
+| 5 | cbonsai tree with the word "wired" as its leaves, next to a quote |
+| 6-10 | random Lain gif or image as ASCII art in tplay, sometimes grayscale or drawn only with the letters WIRED |
+
+With no number, half the picks are ASCII art. Everything except the rofi popup opens in a new ghostty window.
+
+Needs `ghostty jq fastfetch btop rofi cmatrix cbonsai` and [tplay](https://crates.io/crates/tplay) (`cargo install tplay`).
+The quotes and media aren't in this repo, get them from Hyprlain:
+
+```sh
+git clone --depth 1 https://github.com/Ascaniolamp/Hyprlain /tmp/hyprlain
+mkdir -p ~/.config/assets
+cp -r /tmp/hyprlain/src/hyprland/src/assets/{media,quotes.json} ~/.config/assets/
+```
+
+Adapted from [Hyprlain](https://github.com/Ascaniolamp/Hyprlain)'s `wired` script (GPL-3.0).
+
 ## Updating
 
 `./sync.sh` copies the live configs back into this repo.

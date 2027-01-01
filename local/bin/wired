@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Adapted from Hyprlain's hypr/scripts/wired: ghostty + bash, fastfetch instead of neofetch.
+
+ASSETS=~/.config/assets
+MEDIA=$ASSETS/media
+QUOTE=$(jq -r ".[$((RANDOM % $(jq length $ASSETS/quotes.json)))]" $ASSETS/quotes.json)
+
+run() { ghostty -e bash -c "$1" _ "$QUOTE"; }
+
+case ${1:-$((1 + RANDOM % 10))} in
+	1) run 'fastfetch -c hyprlain; read' ;;
+	2) run btop ;;
+	3) rofi -e "$QUOTE" ;;
+	4) run 'cmatrix -brk -M"$1"' ;;
+	5) run 'cbonsai -lt0.005 -iw2 -cwired -k0,1,2,12 -M10 -L64 -m"$1"' ;;
+	*)
+		dirs=($MEDIA/anim $MEDIA/anim/icons $MEDIA/imgs)
+		file=$(find "${dirs[RANDOM % 3]}" -maxdepth 1 -type f | shuf -n1)
+		flags=-l
+		((RANDOM % 2)) && flags+=" -g"
+		((RANDOM % 2)) && flags+=" -cWIRED"
+		run "tplay $flags '$file'"
+		;;
+esac
