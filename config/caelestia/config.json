@@ -11,7 +11,7 @@
       "qt": false,
       "chromium": false
     },
-    "postHook": "WALLPAPER_PATH=$(cat ~/.local/state/caelestia/wallpaper/path.txt); awww img \"$WALLPAPER_PATH\"; wallust run -c lch \"$WALLPAPER_PATH\" && jq -s '.[0].colours += .[1] | .[0]' ~/.local/state/caelestia/scheme.json ~/.cache/wallust/caelestia.json > ~/.cache/wallust/scheme.merged && cat ~/.cache/wallust/scheme.merged > ~/.local/state/caelestia/scheme.json && gdbus emit --session --object-path /KGlobalSettings --signal org.kde.KGlobalSettings.notifyChange 0 0 && hyprctl reload && pkill -USR2 ghostty; themecord -w; cp ~/.config/Vencord/themes/Themecord.css ~/.var/app/com.discordapp.Discord/config/Vencord/themes/; ~/.config/wlogout/recolor-icons.sh; pgrep -x spotify >/dev/null || spicetify apply -n; systemctl --user restart xdg-desktop-portal-gtk"
+    "postHook": "WALLPAPER_PATH=$(cat ~/.local/state/caelestia/wallpaper/path.txt); awww img \"$WALLPAPER_PATH\"; wallust run -c lch \"$WALLPAPER_PATH\" && jq -s '.[0].colours += .[1] | .[0]' ~/.local/state/caelestia/scheme.json ~/.cache/wallust/caelestia.json > ~/.local/state/caelestia/scheme.tmp && mv ~/.local/state/caelestia/scheme.tmp ~/.local/state/caelestia/scheme.json && gdbus emit --session --object-path /KGlobalSettings --signal org.kde.KGlobalSettings.notifyChange 0 0 && hyprctl reload && pkill -USR2 ghostty; themecord -w; cp ~/.config/Vencord/themes/Themecord.css ~/.var/app/com.discordapp.Discord/config/Vencord/themes/; ~/.config/wlogout/recolor-icons.sh; pgrep -x spotify >/dev/null || spicetify apply -n; systemctl --user restart xdg-desktop-portal-gtk"
   },
   "record": {
     "extraArgs": [
