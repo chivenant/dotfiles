@@ -1,7 +1,4 @@
 {
-  "paths": {
-    "wallpaperDir": "~/Pictures/wallpapers"
-  },
   "services": {
     "weatherLocation": "",
     "weatherUnits": "Fahrenheit"

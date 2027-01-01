@@ -48,7 +48,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland")
     hl.exec_cmd("sleep 1 && /usr/lib/xdg-desktop-portal")
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("QT_QPA_PLATFORMTHEME=kde caelestia shell -d")
+    hl.exec_cmd("QT_QPA_PLATFORMTHEME=kde caelestia shell start -d")
     hl.exec_cmd("$HOME/.local/bin/easyeffects --hide-window")
     hl.exec_cmd("ICON_THEME=hicolor kando") -- Papirus-Dark is set but not installed, and Kando has no hicolor fallback
 end)

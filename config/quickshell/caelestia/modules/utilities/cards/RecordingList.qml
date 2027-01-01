@@ -8,11 +8,11 @@ import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
 import Caelestia.Models
+import Caelestia.Scheme
 import qs.components
 import qs.components.containers
 import qs.components.controls
 import qs.services
-import qs.utils
 
 ColumnLayout {
     id: root
@@ -57,7 +57,7 @@ ColumnLayout {
         id: list
 
         model: FileSystemModel {
-            path: Paths.recsdir
+            path: LibConfig.recordingsDir
             nameFilters: ["recording_*.mp4", "Replay_*.mp4"]
             sortReverse: true
         }
@@ -76,7 +76,7 @@ ColumnLayout {
 
             required property FileSystemEntry modelData
             property string baseName
-            readonly property Process blurJob: Recorder.blurJobs.find(job => job.path === modelData.path) ?? null
+            readonly property Process blurJob: Replay.blurJobs.find(job => job.path === modelData.path) ?? null
             property bool tracksOpen
             property var tracks: null // Not probed yet
 
@@ -86,7 +86,7 @@ ColumnLayout {
             spacing: 0
 
             // Hide a blur's output while it's still being written
-            visible: !Recorder.blurJobs.some(job => job.output === modelData.path)
+            visible: !Replay.blurJobs.some(job => job.output === modelData.path)
             height: visible ? implicitHeight : 0
 
             Component.onCompleted: baseName = modelData.baseName
@@ -122,7 +122,7 @@ ColumnLayout {
                         const tag = tags[matches[7]] ?? matches[7];
                         return tag ? `${tag} · ${label}` : label;
                     }
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     elide: Text.ElideRight
                 }
 
@@ -158,15 +158,15 @@ ColumnLayout {
                     icon: "blur_on"
                     type: IconButton.Text
                     disabled: recording.blurJob !== null
-                    onClicked: Recorder.blur(recording.modelData.path)
+                    onClicked: Replay.blur(recording.modelData.path)
                 }
 
                 IconButton {
                     icon: "delete_forever"
                     type: IconButton.Text
                     disabled: recording.blurJob !== null
-                    label.color: Colours.palette.m3error
-                    stateLayer.color: Colours.palette.m3error
+                    label.color: Colours.palette.error
+                    stateLayer.color: Colours.palette.error
                     onClicked: root.props.recordingConfirmDelete = recording.modelData.path
                 }
             }
@@ -185,7 +185,7 @@ ColumnLayout {
 
                 StyledText {
                     text: `${Math.round((recording.blurJob?.progress ?? 0) * 100)}%`
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.mono.small
                 }
 
@@ -205,7 +205,7 @@ ColumnLayout {
                 StyledText {
                     visible: !recording.tracks?.length
                     text: recording.tracks ? Tr.tr("No audio tracks") : Tr.tr("Loading tracks...")
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                 }
 
                 Repeater {
@@ -271,7 +271,7 @@ ColumnLayout {
                 MaterialIcon {
                     Layout.alignment: Qt.AlignHCenter
                     text: "scan_delete"
-                    color: Colours.palette.m3outline
+                    color: Colours.palette.outline
                     fontStyle: Tokens.font.icon.extraLarge
 
                     opacity: root.props.recordingListExpanded ? 1 : 0
@@ -299,7 +299,7 @@ ColumnLayout {
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: "scan_delete"
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
 
                         opacity: !root.props.recordingListExpanded ? 1 : 0
                         scale: !root.props.recordingListExpanded ? 1 : 0
@@ -322,7 +322,7 @@ ColumnLayout {
 
                     StyledText {
                         text: Tr.tr("No recordings found")
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                     }
                 }
             }

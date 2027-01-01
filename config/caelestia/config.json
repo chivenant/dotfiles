@@ -1,0 +1,44 @@
+{
+  "paths": {
+    "wallpapersDir": "~/Pictures/wallpapers"
+  },
+  "theme": {
+    "targets": {
+      "terminal": false,
+      "hypr": false,
+      "discord": false,
+      "gtk": false,
+      "qt": false,
+      "chromium": false
+    },
+    "postHook": "WALLPAPER_PATH=$(cat ~/.local/state/caelestia/wallpaper/path.txt); awww img \"$WALLPAPER_PATH\"; wallust run -c lch \"$WALLPAPER_PATH\" && jq -s '.[0].colours += .[1] | .[0]' ~/.local/state/caelestia/scheme.json ~/.cache/wallust/caelestia.json > ~/.cache/wallust/scheme.merged && cat ~/.cache/wallust/scheme.merged > ~/.local/state/caelestia/scheme.json && gdbus emit --session --object-path /KGlobalSettings --signal org.kde.KGlobalSettings.notifyChange 0 0 && hyprctl reload && pkill -USR2 ghostty; themecord -w; cp ~/.config/Vencord/themes/Themecord.css ~/.var/app/com.discordapp.Discord/config/Vencord/themes/; ~/.config/wlogout/recolor-icons.sh; pgrep -x spotify >/dev/null || spicetify apply -n; systemctl --user restart xdg-desktop-portal-gtk"
+  },
+  "record": {
+    "extraArgs": [
+      "-k",
+      "hevc_vulkan",
+      "-bm",
+      "qp",
+      "-q",
+      "ultra",
+      "-c",
+      "mp4",
+      "-ac",
+      "aac",
+      "-ab",
+      "160",
+      "-a",
+      "app:Discord|app:WEBRTC VoiceEngine|app:Dracula.AppImage|app:java|app:sober|device:easyeffects_source|app:vivaldi-bin|app:Spotify|app:PipeWire ALSA [coastguard-linux]",
+      "-a",
+      "app:Discord|app:WEBRTC VoiceEngine|app:Dracula.AppImage",
+      "-a",
+      "app:java|app:sober",
+      "-a",
+      "device:easyeffects_source",
+      "-a",
+      "app:vivaldi-bin|app:Spotify",
+      "-sc",
+      "~/.local/bin/gsr-name-tracks"
+    ]
+  }
+}
