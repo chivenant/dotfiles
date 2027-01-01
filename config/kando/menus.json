@@ -1,0 +1,295 @@
+{
+  "version": "3.0.1",
+  "menus": [
+    {
+      "shortcut": "",
+      "shortcutID": "launcher",
+      "root": {
+        "type": "root",
+        "name": "Launcher",
+        "icon": "rocket_launch",
+        "iconTheme": "material-symbols-rounded",
+        "activateWorkflow": {
+          "quickSelectKey": "Backspace",
+          "actions": [
+            {
+              "type": "close-menu"
+            }
+          ]
+        },
+        "children": [
+          {
+            "type": "button",
+            "name": "Dolphin",
+            "icon": "org.kde.dolphin",
+            "iconTheme": "system",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "gtk-launch org.kde.dolphin",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "name": "Vivaldi",
+            "icon": "vivaldi",
+            "iconTheme": "system",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "gtk-launch vivaldi-stable",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "name": "Discord",
+            "icon": "discord",
+            "iconTheme": "system",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "gtk-launch discord",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "name": "Spotify",
+            "icon": "spotify-launcher",
+            "iconTheme": "system",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "gtk-launch spotify-launcher",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          },
+          {
+            "type": "submenu",
+            "name": "More",
+            "icon": "apps",
+            "iconTheme": "material-symbols-rounded",
+            "openWorkflow": {
+              "actions": []
+            },
+            "activateWorkflow": {
+              "quickSelectKey": "Backspace",
+              "actions": [
+                {
+                  "type": "close-submenu"
+                }
+              ]
+            },
+            "children": [
+              {
+                "type": "button",
+                "name": "Telegram",
+                "icon": "org.telegram.desktop",
+                "iconTheme": "system",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "gtk-launch org.telegram.desktop._b633130f54920ebadd885d31a0ff05b6",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "button",
+                "name": "Signal",
+                "icon": "signal-desktop",
+                "iconTheme": "system",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "gtk-launch signal",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "button",
+                "name": "FL Studio",
+                "icon": "fl-studio",
+                "iconTheme": "system",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "gtk-launch fl-studio",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "button",
+                "name": "KeePassXC",
+                "icon": "keepassxc",
+                "iconTheme": "system",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "gtk-launch org.keepassxc.KeePassXC",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "button",
+                "name": "Sober",
+                "icon": "org.vinegarhq.Sober",
+                "iconTheme": "system",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "gtk-launch org.vinegarhq.Sober",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "button",
+                "name": "Steam",
+                "icon": "steam",
+                "iconTheme": "system",
+                "selectWorkflow": {
+                  "actions": [
+                    {
+                      "type": "execute-command",
+                      "command": "gtk-launch steam",
+                      "detached": true,
+                      "isolated": false
+                    },
+                    {
+                      "type": "close-menu"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "name": "Search all apps",
+            "icon": "search",
+            "iconTheme": "material-symbols-rounded",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "close-menu"
+                },
+                {
+                  "type": "delay",
+                  "duration": 0.2
+                },
+                {
+                  "type": "execute-command",
+                  "command": "qs -c caelestia ipc call drawers toggle launcher",
+                  "detached": true,
+                  "isolated": false
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "name": "OneClient",
+            "icon": "oneclient_app",
+            "iconTheme": "system",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "gtk-launch oneclient",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          },
+          {
+            "type": "button",
+            "name": "Easy Effects",
+            "icon": "com.github.wwmm.easyeffects",
+            "iconTheme": "system",
+            "selectWorkflow": {
+              "actions": [
+                {
+                  "type": "execute-command",
+                  "command": "gtk-launch com.github.wwmm.easyeffects",
+                  "detached": true,
+                  "isolated": false
+                },
+                {
+                  "type": "close-menu"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

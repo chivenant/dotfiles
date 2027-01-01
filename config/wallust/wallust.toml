@@ -66,6 +66,9 @@ hyprland = {template = 'hyprland.css', target = '~/.config/hypr/colors.conf'}
 wlogout = {template = 'wlogout.css', target = '~/.config/wlogout/style.css'}
 gtk3 = {template = 'gtk.css', target = '~/.config/gtk-3.0/gtk.css'}
 gtk4 = {template = 'gtk.css', target = '~/.config/gtk-4.0/gtk.css'}
+kando = {template = 'kando.json5', target = '~/.config/kando/menu-themes/wallust/theme.json5'}
 [hooks]
+# `true` because a failing hook would break the && chains in the wallpaper scripts
+kando = "pgrep -f 'kando/app$' >/dev/null && timeout 5 kando --reload-menu-theme >/dev/null 2>&1; true"
 # Run commands when wallust is invoked. Useful to avoid scripting.
 #wallpaper = """swww img "$(find ~/Media/Pictures/Wallpapers -iregex '.*.\\(jpg\\|jpeg\\|png\\|gif\\)' -type f | shuf -n 1)" """

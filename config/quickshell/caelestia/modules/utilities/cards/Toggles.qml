@@ -2,10 +2,12 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Bluetooth
+import Quickshell
+import Quickshell.Io
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.State
 import qs.components
 import qs.components.controls
 import qs.services
@@ -22,21 +24,20 @@ StyledRect {
         const seenIds = new Set();
 
         return Config.utilities.quickToggles.values.filter(item => {
-            if (!item.enabled)
+            if (!item.enabled || seenIds.has(item.id))
                 return false;
 
-            if (seenIds.has(item.id)) {
-                return false;
-            }
+            // TODO: hide wallpaper playing toggle if wallpaper is live
 
-            if (item.id === "vpn") {
+            if (item.id === "vpn")
                 return GlobalConfig.utilities.vpn.selectedProvider.length > 0;
-            }
 
             seenIds.add(item.id);
             return true;
         });
     }
+    readonly property string rightTapFlag: `${Quickshell.env("HOME")}/.local/state/invert-clicks-right-tap`
+    property bool rightTap
     readonly property int splitIndex: Math.ceil(quickToggles.length / 2)
     readonly property bool needExtraRow: quickToggles.length > 6
 
@@ -44,6 +45,12 @@ StyledRect {
 
     radius: Tokens.rounding.large
     color: Colours.tPalette.m3surfaceContainer
+
+    Process {
+        running: true
+        command: ["test", "-e", root.rightTapFlag]
+        onExited: code => root.rightTap = code === 0
+    }
 
     ColumnLayout {
         id: layout
@@ -90,12 +97,11 @@ StyledRect {
                 DelegateChoice {
                     roleValue: "bluetooth"
                     delegate: Toggle {
-                        icon: "bluetooth"
-                        checked: Bluetooth.defaultAdapter?.enabled ?? false // qmllint disable unresolved-type
+                        icon: "mouse"
+                        checked: root.rightTap
                         onClicked: {
-                            const adapter = Bluetooth.defaultAdapter; // qmllint disable unresolved-type
-                            if (adapter)
-                                adapter.enabled = !adapter.enabled;
+                            root.rightTap = !root.rightTap;
+                            Quickshell.execDetached(root.rightTap ? ["touch", root.rightTapFlag] : ["rm", "-f", root.rightTapFlag]);
                         }
                     }
                 }
@@ -127,16 +133,24 @@ StyledRect {
                     roleValue: "gameMode"
                     delegate: Toggle {
                         icon: "gamepad"
-                        checked: GameMode.enabled
-                        onClicked: GameMode.enabled = !GameMode.enabled
+                        checked: RuntimeState.gameMode
+                        onClicked: RuntimeState.gameMode = !RuntimeState.gameMode
+                    }
+                }
+                DelegateChoice {
+                    roleValue: "wallpaperPlaying"
+                    delegate: Toggle {
+                        icon: "smart_display"
+                        checked: PersistentState.wallpaperPlaying
+                        onClicked: PersistentState.wallpaperPlaying = !PersistentState.wallpaperPlaying
                     }
                 }
                 DelegateChoice {
                     roleValue: "dnd"
                     delegate: Toggle {
                         icon: "notifications_off"
-                        checked: Notifs.dnd
-                        onClicked: Notifs.dnd = !Notifs.dnd
+                        checked: PersistentState.doNotDisturb
+                        onClicked: PersistentState.doNotDisturb = !PersistentState.doNotDisturb
                     }
                 }
                 DelegateChoice {

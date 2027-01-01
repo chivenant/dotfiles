@@ -1,0 +1,27 @@
+#!/bin/sh
+# Run by gpu-screen-recorder -sc after each save: $1 = saved file.
+# Stream copy only; sets both title and handler_name since editors read one or the other.
+# Replay_YYYY-MM-DD_HH-MM-SS.mp4 is renamed to caelestia's recording_YYYYMMDD_HH-MM-SS_replay.mp4
+# so the sidebar's reverse name sort puts it among (not below) the other recordings.
+file=$1
+# For regular recordings, `caelestia record` moves the file into the recordings dir after
+# gpu-screen-recorder exits, racing this async hook; wait for the move, then tag the moved file.
+if [ "$2" = regular ]; then
+    i=0
+    while [ -e "$file" ] && [ $i -lt 600 ]; do sleep 0.1; i=$((i + 1)); done
+    [ -e "$file" ] && exit 1
+    file=$(ls -t "${CAELESTIA_RECORDINGS_DIR:-${XDG_VIDEOS_DIR:-$HOME/Videos}/Recordings}"/recording_*.mp4 | head -1)
+fi
+out=$(printf '%s\n' "$file" | sed -E 's|Replay_([0-9]{4})-([0-9]{2})-([0-9]{2})_([0-9-]{8})\.|recording_\1\2\3_\4_replay.|')
+tmp="${file%.*}.naming.${file##*.}"
+set -- -map 0 -c copy
+i=0
+for name in "All" "Discord" "Games" "Mic" "Media"; do
+    set -- "$@" -metadata:s:a:$i title="$name" -metadata:s:a:$i handler_name="$name"
+    i=$((i + 1))
+done
+if ffmpeg -v error -y -i "$file" "$@" "$tmp" && mv "$tmp" "$out" && { [ "$out" = "$file" ] || rm "$file"; }; then
+    notify-send "Clip saved" "$(basename "$out")"
+else
+    notify-send "Clip naming failed" "$(basename "$file") kept as-is"
+fi

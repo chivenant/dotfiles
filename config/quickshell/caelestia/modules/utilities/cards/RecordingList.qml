@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
@@ -57,7 +58,7 @@ ColumnLayout {
 
         model: FileSystemModel {
             path: Paths.recsdir
-            nameFilters: ["recording_*.mp4"]
+            nameFilters: ["recording_*.mp4", "Replay_*.mp4"]
             sortReverse: true
         }
 
@@ -70,72 +71,162 @@ ColumnLayout {
             flickable: list
         }
 
-        delegate: RowLayout {
+        delegate: ColumnLayout {
             id: recording
 
             required property FileSystemEntry modelData
             property string baseName
+            readonly property Process blurJob: Recorder.blurJobs.find(job => job.path === modelData.path) ?? null
+            property bool tracksOpen
+            property var tracks: null // Not probed yet
 
             anchors.left: list.contentItem.left
             anchors.right: list.contentItem.right
             anchors.rightMargin: Tokens.spacing.small
-            spacing: Tokens.spacing.extraSmall
+            spacing: 0
+
+            // Hide a blur's output while it's still being written
+            visible: !Recorder.blurJobs.some(job => job.output === modelData.path)
+            height: visible ? implicitHeight : 0
 
             Component.onCompleted: baseName = modelData.baseName
 
-            StyledText {
+            Process {
+                running: recording.tracksOpen && recording.tracks === null
+                command: ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream_tags=handler_name", "-of", "csv=p=0", recording.modelData.path]
+                stdout: StdioCollector {
+                    // One line per audio stream. gsr-name-tracks sets handler_name (the only label blur keeps); SoundHandler is the muxer default
+                    onStreamFinished: recording.tracks = text ? text.replace(/\n$/, "").split("\n").map((name, i) => name && name !== "SoundHandler" ? name : Tr.tr("Track %1").arg(i + 1)) : []
+                }
+            }
+
+            RowLayout {
                 Layout.fillWidth: true
-                Layout.rightMargin: Tokens.spacing.extraSmall
-                text: {
-                    const time = recording.baseName;
-                    const matches = time.match(/^recording_(\d{4})(\d{2})(\d{2})_(\d{2})-(\d{2})-(\d{2})/);
-                    if (!matches)
-                        return time;
-                    const date = new Date(...matches.slice(1));
-                    date.setMonth(date.getMonth() - 1); // Woe (months start from 0)
-                    return Tr.tr("Recording at %1").arg(Qt.formatDateTime(date, Qt.locale()));
+                spacing: Tokens.spacing.extraSmall
+
+                StyledText {
+                    Layout.fillWidth: true
+                    Layout.rightMargin: Tokens.spacing.extraSmall
+                    text: {
+                        const time = recording.baseName;
+                        const matches = time.match(/^recording_(\d{4})(\d{2})(\d{2})_(\d{2})-(\d{2})-(\d{2})(?:_(\w+))?/);
+                        if (!matches)
+                            return time;
+                        const date = new Date(...matches.slice(1, 7));
+                        date.setMonth(date.getMonth() - 1); // Woe (months start from 0)
+                        const dateStr = date.toLocaleDateString(Qt.locale(), Locale.ShortFormat);
+                        const timeStr = Tr.formatDateTime(date, Units.twelveHourClock ? "h:mm a" : "hh:mm");
+                        // TRANSLATORS: %1 = date, %2 = time
+                        const label = Tr.tr("Recording at %1 %2").arg(dateStr).arg(timeStr);
+                        const tags = { blur: "Blurred", replay: "Replay" };
+                        const tag = tags[matches[7]] ?? matches[7];
+                        return tag ? `${tag} · ${label}` : label;
+                    }
+                    color: Colours.palette.m3onSurfaceVariant
+                    elide: Text.ElideRight
                 }
-                color: Colours.palette.m3onSurfaceVariant
-                elide: Text.ElideRight
+
+                IconButton {
+                    icon: "graphic_eq"
+                    type: IconButton.Text
+                    isToggle: true
+                    checked: recording.tracksOpen
+                    onClicked: recording.tracksOpen = !recording.tracksOpen
+                }
+
+                IconButton {
+                    icon: "play_arrow"
+                    type: IconButton.Text
+                    onClicked: {
+                        root.screenState.utilities = false;
+                        root.screenState.sidebar = false;
+                        Quickshell.execDetached([...GlobalConfig.general.apps.playback, recording.modelData.path]);
+                    }
+                }
+
+                IconButton {
+                    icon: "folder"
+                    type: IconButton.Text
+                    onClicked: {
+                        root.screenState.utilities = false;
+                        root.screenState.sidebar = false;
+                        Quickshell.execDetached([...GlobalConfig.general.apps.explorer, recording.modelData.path]);
+                    }
+                }
+
+                IconButton {
+                    icon: "blur_on"
+                    type: IconButton.Text
+                    disabled: recording.blurJob !== null
+                    onClicked: Recorder.blur(recording.modelData.path)
+                }
+
+                IconButton {
+                    icon: "delete_forever"
+                    type: IconButton.Text
+                    disabled: recording.blurJob !== null
+                    label.color: Colours.palette.m3error
+                    stateLayer.color: Colours.palette.m3error
+                    onClicked: root.props.recordingConfirmDelete = recording.modelData.path
+                }
             }
 
-            IconButton {
-                icon: "play_arrow"
-                type: IconButton.Text
-                onClicked: {
-                    root.screenState.utilities = false;
-                    root.screenState.sidebar = false;
-                    Quickshell.execDetached([...GlobalConfig.general.apps.playback, recording.modelData.path]);
+            RowLayout {
+                Layout.fillWidth: true
+                visible: recording.blurJob !== null
+                spacing: Tokens.spacing.medium
+
+                StyledProgressBar {
+                    Layout.fillWidth: true
+                    implicitHeight: Tokens.padding.small
+                    indeterminate: !recording.blurJob?.progress
+                    value: recording.blurJob?.progress ?? 0
+                }
+
+                StyledText {
+                    text: `${Math.round((recording.blurJob?.progress ?? 0) * 100)}%`
+                    color: Colours.palette.m3onSurfaceVariant
+                    font: Tokens.font.mono.small
+                }
+
+                IconButton {
+                    icon: "close"
+                    type: IconButton.Text
+                    onClicked: recording.blurJob.cancel()
                 }
             }
 
-            IconButton {
-                icon: "folder"
-                type: IconButton.Text
-                onClicked: {
-                    root.screenState.utilities = false;
-                    root.screenState.sidebar = false;
-                    Quickshell.execDetached([...GlobalConfig.general.apps.explorer, recording.modelData.path]);
-                }
-            }
+            Flow {
+                Layout.fillWidth: true
+                Layout.bottomMargin: Tokens.spacing.small
+                visible: recording.tracksOpen
+                spacing: Tokens.spacing.extraSmall
 
-            IconButton {
-                icon: "blur_on"
-                type: IconButton.Text
-                onClicked: {
-                    const script = 'out="${1%.mp4}_blur.mp4"; notify-send -a blur "Blur started" "$(basename "$1")"; ' +
-                        '~/Applications/blur/blur-cli-Linux-Release-x64 -i "$1" -o "$out" && [ -s "$out" ] && rm "$1" && ' +
-                        'notify-send -a blur "Blur finished" "$(basename "$out")" || notify-send -a blur "Blur failed" "$(basename "$1") kept"';
-                    Quickshell.execDetached(["sh", "-c", script, "sh", recording.modelData.path]);
+                StyledText {
+                    visible: !recording.tracks?.length
+                    text: recording.tracks ? Tr.tr("No audio tracks") : Tr.tr("Loading tracks...")
+                    color: Colours.palette.m3outline
                 }
-            }
 
-            IconButton {
-                icon: "delete_forever"
-                type: IconButton.Text
-                label.color: Colours.palette.m3error
-                stateLayer.color: Colours.palette.m3error
-                onClicked: root.props.recordingConfirmDelete = recording.modelData.path
+                Repeater {
+                    model: recording.tracks ?? []
+
+                    IconTextButton {
+                        required property string modelData
+                        required property int index
+
+                        icon: "volume_up"
+                        text: `${index + 1} · ${modelData}`
+                        type: IconTextButton.Tonal
+                        isRound: true
+                        onClicked: {
+                            root.screenState.utilities = false;
+                            root.screenState.sidebar = false;
+                            // mpv's --aid counts audio tracks from 1, in the same order ffprobe lists them
+                            Quickshell.execDetached(["mpv", `--aid=${index + 1}`, recording.modelData.path]);
+                        }
+                    }
+                }
             }
         }
 

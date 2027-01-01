@@ -110,6 +110,12 @@ StyledRect {
                         text: Tr.tr("Record region with sound")
                         activeText: Tr.trCtx("Region", "recording mode")
                         onClicked: Recorder.start(["-sr"])
+                    },
+                    MenuItem {
+                        icon: "replay"
+                        text: Tr.tr("Replay buffer")
+                        activeText: Tr.tr("Replay")
+                        onClicked: Recorder.start(["--replay"])
                     }
                 ]
             }
@@ -183,115 +189,127 @@ StyledRect {
     Component {
         id: recordingControls
 
-        RowLayout {
+        ColumnLayout {
             spacing: Tokens.spacing.medium
 
-            StyledRect {
-                radius: Tokens.rounding.full
-                color: Recorder.paused ? Colours.palette.m3tertiary : Colours.palette.m3error
+            RowLayout {
+                spacing: Tokens.spacing.medium
 
-                implicitWidth: recText.implicitWidth + Tokens.padding.medium * 2
-                implicitHeight: recText.implicitHeight + Tokens.padding.large
+                StyledRect {
+                    radius: Tokens.rounding.full
+                    color: Recorder.paused ? Colours.palette.m3tertiary : Colours.palette.m3error
+
+                    implicitWidth: recText.implicitWidth + Tokens.padding.medium * 2
+                    implicitHeight: recText.implicitHeight + Tokens.padding.large
+
+                    StyledText {
+                        id: recText
+
+                        anchors.centerIn: parent
+                        animate: true
+                        text: Recorder.paused ? Tr.trCtx("PAUSED", "recording status") : Recorder.replay ? Tr.tr("REPLAY") : Tr.trCtx("REC", "recording status")
+                        color: Recorder.paused ? Colours.palette.m3onTertiary : Colours.palette.m3onError
+                        font: Tokens.font.mono.small
+                    }
+
+                    Behavior on implicitWidth {
+                        Anim {}
+                    }
+
+                    SequentialAnimation on opacity {
+                        running: !Recorder.paused
+                        alwaysRunToEnd: true
+                        loops: Animation.Infinite
+
+                        Anim {
+                            from: 1
+                            to: 0
+                            duration: Tokens.anim.durations.large
+                            easing: Tokens.anim.emphasizedAccel
+                        }
+                        Anim {
+                            from: 0
+                            to: 1
+                            duration: Tokens.anim.durations.extraLarge
+                            easing: Tokens.anim.emphasizedDecel
+                        }
+                    }
+                }
 
                 StyledText {
-                    id: recText
+                    Layout.fillWidth: true
+                    text: {
+                        const elapsed = Recorder.elapsed;
 
-                    anchors.centerIn: parent
-                    animate: true
-                    text: Recorder.paused ? Tr.trCtx("PAUSED", "recording status") : Tr.trCtx("REC", "recording status")
-                    color: Recorder.paused ? Colours.palette.m3onTertiary : Colours.palette.m3onError
-                    font: Tokens.font.mono.small
-                }
+                        const hours = Math.floor(elapsed / 3600);
+                        const mins = Math.floor((elapsed % 3600) / 60);
+                        const secs = Math.floor(elapsed % 60).toString().padStart(2, "0");
 
-                Behavior on implicitWidth {
-                    Anim {}
-                }
+                        let time;
+                        if (hours > 0)
+                            time = `${hours}:${mins.toString().padStart(2, "0")}:${secs}`;
+                        else
+                            time = `${mins}:${secs}`;
 
-                SequentialAnimation on opacity {
-                    running: !Recorder.paused
-                    alwaysRunToEnd: true
-                    loops: Animation.Infinite
-
-                    Anim {
-                        from: 1
-                        to: 0
-                        duration: Tokens.anim.durations.large
-                        easing: Tokens.anim.emphasizedAccel
+                        // TRANSLATORS: %1 = elapsed recording duration, e.g. 01:23
+                        return (Recorder.replay ? Tr.tr("Buffering for %1") : Tr.tr("Recording for %1")).arg(time);
                     }
-                    Anim {
-                        from: 0
-                        to: 1
-                        duration: Tokens.anim.durations.extraLarge
-                        easing: Tokens.anim.emphasizedDecel
+                    font: Tokens.font.body.medium
+                    elide: Text.ElideMiddle
+                }
+
+                ButtonRow {
+                    spacing: Tokens.spacing.extraSmall
+
+                    IconButton {
+                        visible: !Recorder.replay
+                        shapeMorph: true
+                        isRound: true
+                        label.animate: true
+                        icon: Recorder.paused ? "play_arrow" : "pause"
+                        isToggle: true
+                        checked: Recorder.paused
+                        type: IconButton.Tonal
+                        font: Tokens.font.icon.medium
+                        onClicked: {
+                            Recorder.togglePause();
+                            internalChecked = Recorder.paused;
+                        }
+
+                        implicitWidth: {
+                            // Ensure even size so icon is centered properly
+                            const h = label.implicitHeight + Tokens.padding.large * 2;
+                            if (h % 2 !== 0)
+                                return h + 1;
+                            return h;
+                        }
+                    }
+
+                    IconButton {
+                        shapeMorph: true
+                        isRound: true
+                        icon: "stop"
+                        inactiveColour: Colours.palette.m3error
+                        inactiveOnColour: Colours.palette.m3onError
+                        font: Tokens.font.icon.medium
+                        onClicked: Recorder.stop()
+
+                        implicitWidth: {
+                            // Ensure even size so icon is centered properly
+                            const h = label.implicitHeight + Tokens.padding.large * 2;
+                            if (h % 2 !== 0)
+                                return h + 1;
+                            return h;
+                        }
                     }
                 }
             }
 
-            StyledText {
+            Loader {
                 Layout.fillWidth: true
-                text: {
-                    const elapsed = Recorder.elapsed;
-
-                    const hours = Math.floor(elapsed / 3600);
-                    const mins = Math.floor((elapsed % 3600) / 60);
-                    const secs = Math.floor(elapsed % 60).toString().padStart(2, "0");
-
-                    let time;
-                    if (hours > 0)
-                        time = `${hours}:${mins.toString().padStart(2, "0")}:${secs}`;
-                    else
-                        time = `${mins}:${secs}`;
-
-                    // TRANSLATORS: %1 = elapsed recording duration, e.g. 01:23
-                    return Tr.tr("Recording for %1").arg(time);
-                }
-                font: Tokens.font.body.medium
-                elide: Text.ElideMiddle
-            }
-
-            ButtonRow {
-                spacing: Tokens.spacing.extraSmall
-
-                IconButton {
-                    shapeMorph: true
-                    isRound: true
-                    label.animate: true
-                    icon: Recorder.paused ? "play_arrow" : "pause"
-                    isToggle: true
-                    checked: Recorder.paused
-                    type: IconButton.Tonal
-                    font: Tokens.font.icon.medium
-                    onClicked: {
-                        Recorder.togglePause();
-                        internalChecked = Recorder.paused;
-                    }
-
-                    implicitWidth: {
-                        // Ensure even size so icon is centered properly
-                        const h = label.implicitHeight + Tokens.padding.large * 2;
-                        if (h % 2 !== 0)
-                            return h + 1;
-                        return h;
-                    }
-                }
-
-                IconButton {
-                    shapeMorph: true
-                    isRound: true
-                    icon: "stop"
-                    inactiveColour: Colours.palette.m3error
-                    inactiveOnColour: Colours.palette.m3onError
-                    font: Tokens.font.icon.medium
-                    onClicked: Recorder.stop()
-
-                    implicitWidth: {
-                        // Ensure even size so icon is centered properly
-                        const h = label.implicitHeight + Tokens.padding.large * 2;
-                        if (h % 2 !== 0)
-                            return h + 1;
-                        return h;
-                    }
-                }
+                active: Recorder.replay
+                visible: active
+                sourceComponent: recordingList
             }
         }
     }

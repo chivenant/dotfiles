@@ -28,3 +28,4 @@ alias hl='cmatrix -bmsM"Rise and shine, Mister Freeman - rise and... shine."'
 # Hyprlain: Lain eye as the prompt OS icon (after p10k config so it wins)
 typeset -g POWERLEVEL9K_OS_ICON_CONTENT_EXPANSION=$'\uf06e'
 
+alias claudet='TELEGRAM_BOT_TOKEN=$(<~/.claude/channels/telegram/token) claude --channels plugin:telegram@claude-plugins-official --append-system-prompt-file ~/.claude/channels/telegram/style.md'

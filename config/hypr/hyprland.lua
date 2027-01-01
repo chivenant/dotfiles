@@ -43,14 +43,14 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd("waybar")
     hl.exec_cmd("hyprpm reload -n")
     hl.exec_cmd("grimblast")
-    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP QT_QPA_PLATFORMTHEME")
+    hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP QT_QPA_PLATFORMTHEME")
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=Hyprland QT_QPA_PLATFORMTHEME=kde")
     hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland")
     hl.exec_cmd("sleep 1 && /usr/lib/xdg-desktop-portal")
-    hl.exec_cmd("wl-clip-persist --clipboard regular")
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("QT_QPA_PLATFORMTHEME=kde caelestia shell -d")
     hl.exec_cmd("$HOME/.local/bin/easyeffects --hide-window")
+    hl.exec_cmd("ICON_THEME=hicolor kando") -- Papirus-Dark is set but not installed, and Kando has no hicolor fallback
 end)
 
 -------------------------------
@@ -93,7 +93,6 @@ hl.config({
         },
 
         resize_on_border = false,
-        allow_tearing    = false,
 
         layout = "dwindle",
     },
@@ -149,6 +148,8 @@ hl.config({
 
     enable_swallow = true,
     swallow_regex  = "^(com.mitchellh.ghostty)$",
+
+    new_float_force_onscreen = 1, -- 2 shifts Kando's fullscreen menu off the cursor to fit inside caelestia's border
 },
 
 
@@ -232,7 +233,7 @@ hl.bind(mainMod .. " + Q",     hl.dsp.window.close())
 hl.bind(mainMod .. " + M",     hl.dsp.global("caelestia:session"))
 hl.bind(mainMod .. " + E",     hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V",     hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + Space", hl.dsp.global("caelestia:launcher"), { release = true })
+hl.bind(mainMod .. " + Space", hl.dsp.global("menu.kando.Kando:launcher"))
 hl.bind(mainMod .. " + P",     hl.dsp.window.pseudo())         -- dwindle
 hl.bind(mainMod .. " + J",     hl.dsp.layout("togglesplit"))   -- dwindle
 hl.bind(mainMod .. " + F",     hl.dsp.window.fullscreen())
@@ -241,7 +242,7 @@ hl.bind(mainMod .. " + N",     hl.dsp.global("caelestia:sidebar"))
 hl.bind(mainMod .. " + B", hl.dsp.global("caelestia:wallpapers"))
 hl.bind(mainMod .. " + Slash", hl.dsp.exec_cmd("rofi -show window -theme rounded-wallust.rasi"))
 hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd([[sleep 2 && hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })']]))
-hl.bind("F8", hl.dsp.exec_cmd("obs-cmd --websocket obsws://localhost:4455/$OBS_WS_PASSWORD replay save"))
+hl.bind("F8", hl.dsp.exec_cmd("pkill -USR1 -f '^gpu-screen-recorder .* -r ' && notify-send 'Saving clip...'"))
 
 -- Move windows with mainMod + CTRL + arrow keys
 hl.bind(mainMod .. " + CTRL + left",  hl.dsp.window.move({ direction = "left" }))
@@ -334,3 +335,20 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.window_rule({
+    name  = "kando",
+    match = { class = "menu.kando.Kando", title = "Kando Menu" },
+
+    no_blur     = true,
+    opaque      = true,
+    move        = { 0, 0 },
+    size        = { "100%", "100%" },
+    rounding    = 0,
+    border_size = 0,
+    no_anim     = true,
+    float       = true,
+    pin         = true,
+})
+
+hl.config({ render = { direct_scanout = 1 } })
