@@ -36,9 +36,18 @@ zsh needs [oh-my-zsh](https://ohmyz.sh) and
 
 F8 saves a replay clip from gpu-screen-recorder; `local/bin/gsr-name-tracks` names its audio tracks.
 
+Log in to Hyprland, then set a wallpaper. This is what applies the colours; until then everything looks stock:
+
+```sh
+mkdir -p ~/.cache/wallust
+caelestia wallpaper set ~/Pictures/wallpapers/<file>
+```
+
 ### Things to change
 
-- `hypr/hyprlock.conf` and `hypr/monitors.lua`: monitor names.
+- `hypr/hyprlock.conf` and `hypr/monitors.lua`: monitor names. `hyprlock.conf` is regenerated from
+  `wallust/templates/hyprlock.css`, so change it there too.
+- `hypr/hyprland.lua`: the `nvidia` environment variables (remove them on AMD/Intel) and `kb_layout`.
 - `caelestia/config.json`: the `record.extraArgs` audio apps, and the `gsr-name-tracks` path, which has to be absolute.
 - The `theme.postHook` in the same file also recolours Discord and Spotify; drop those parts if you don't use them.
 - The replay buffer, blur and mouse toggle buttons in the shell call personal scripts that aren't included.
